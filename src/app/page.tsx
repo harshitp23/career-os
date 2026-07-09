@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { analyzeResume } from "@/lib/ai/analyze";
 import type { Analysis } from "@/lib/ai/schemas";
+import { AnalysisResults } from "@/components/analysis-results";
 
 export default function Home() {
   const [resumeFile, setResumeFile] = useState<string | null>(null);
@@ -76,28 +77,7 @@ export default function Home() {
 
       {error && <p className="text-red-600">{error}</p>}
 
-      {result && (
-        <div className="space-y-4 rounded border p-4">
-          <p className="text-xl font-bold">Match Score: {result.matchScore}/100</p>
-          <p>{result.summary}</p>
-
-          <div>
-            <h2 className="font-semibold">Gaps</h2>
-            <ul className="list-disc pl-5">
-              {result.gaps.map((g, i) => (
-                <li key={i}>
-                  <strong>{g.skill}</strong> ({g.importance}) — {g.howToAddress}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="font-semibold">Missing Keywords</h2>
-            <p>{result.missingKeywords.join(", ")}</p>
-          </div>
-        </div>
-      )}
+      {result && <AnalysisResults result={result} />}
     </main>
   );
 }
